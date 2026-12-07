@@ -11,6 +11,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-itunes-app" content="app-id=6840788363">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Carvly">
@@ -32,11 +33,14 @@
     "@context": "https://schema.org",
     "@type": "MobileApplication",
     "name": "Carvly",
-    "operatingSystem": "Android",
+    "operatingSystem": "Android, iOS",
     "applicationCategory": "DesignApplication",
     "description": "Design carvings on your phone, see them in 3D, then carve them on your CNC router.",
     "url": "https://carvly.co.uk/",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=app.carvly",
+    "downloadUrl": [
+      "https://apps.apple.com/app/id6840788363",
+      "https://play.google.com/store/apps/details?id=app.carvly"
+    ],
     "publisher": { "@type": "Organization", "name": "SeekingPi" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" }
   }
@@ -61,7 +65,7 @@
       <svg class="logo__mark" aria-hidden="true"><use href="#carvly-mark"/></svg>
       <span aria-hidden="true">carvly</span>
     </a>
-    <a class="pill" href="https://play.google.com/store/apps/details?id=app.carvly">Get the app</a>
+    <a class="pill" id="get-the-app" href="#get">Get the app</a>
   </header>
 
   <main id="main">
@@ -71,9 +75,14 @@
         <h1 id="hero-title">Dream&nbsp;it. Design&nbsp;it. <span class="tag">Carve&nbsp;it.</span></h1>
         <p class="lead">Design a sign, a chopping board or a set of coasters on your phone, see exactly how the carving will look, then send it to your CNC router. No laptop needed.</p>
         <div class="get">
-          <a class="play" href="https://play.google.com/store/apps/details?id=app.carvly">
-            <img src="assets/img/google-play-badge.png" width="188" height="56" alt="Get it on Google Play">
-          </a>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6840788363">
+              <img src="assets/img/app-store-badge.svg" width="168" height="56" alt="Download on the App Store">
+            </a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=app.carvly">
+              <img src="assets/img/google-play-badge.png" width="188" height="56" alt="Get it on Google Play">
+            </a>
+          </div>
           <p class="get__note">Designing is free.<br>Try Carvly Pro free for 14&nbsp;days to carve on your own machine.</p>
         </div>
       </div>
@@ -237,7 +246,7 @@
             </li>
             <li>
               <h3>GRBL, grblHAL and FluidNC</h3>
-              <p>Other machines connect by USB cable or WiFi too.</p>
+              <p>Other machines connect by WiFi too, or by USB cable from an Android phone or tablet.</p>
             </li>
             <li>
               <h3>Anything else</h3>
@@ -270,11 +279,11 @@
           </article>
           <article class="plan plan--pro">
             <h3>Carvly Pro <span class="plan__badge">14 days free</span></h3>
-            <p class="plan__sub">Monthly or yearly, through Google Play</p>
+            <p class="plan__sub">Monthly or yearly, through the App Store or Google Play</p>
             <ul class="ticks">
               <li>Send jobs to your own machine and run them</li>
               <li>Export G-code for any machine</li>
-              <li>Cancel any time in Google Play. Cancel before the trial ends and you won't be charged.</li>
+              <li>Cancel any time. Cancel before the trial ends and you won't be charged.</li>
             </ul>
           </article>
         </div>
@@ -294,13 +303,18 @@
       </div>
     </section>
 
-    <section class="cta wrap" aria-labelledby="cta-title">
+    <section class="cta wrap" id="get" aria-labelledby="cta-title">
       <svg class="cta__mark" aria-hidden="true"><use href="#carvly-mark"/></svg>
       <h2 id="cta-title">Make your first carving</h2>
       <p>Start with the tutorial, or practise on the demo machine. Designing is free.</p>
-      <a class="play" href="https://play.google.com/store/apps/details?id=app.carvly">
-        <img src="assets/img/google-play-badge.png" width="188" height="56" alt="Get it on Google Play">
-      </a>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6840788363">
+          <img src="assets/img/app-store-badge.svg" width="168" height="56" alt="Download on the App Store">
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=app.carvly">
+          <img src="assets/img/google-play-badge.png" width="188" height="56" alt="Get it on Google Play">
+        </a>
+      </div>
     </section>
   </main>
 
@@ -316,9 +330,22 @@
           <a href="privacy/">Privacy policy</a>
         </nav>
       </div>
-      <p class="fine">Carvly is made by SeekingPi. Machine and brand names belong to their owners; Carvly is not affiliated with or endorsed by them. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+      <p class="fine">Carvly is made by SeekingPi. Machine and brand names belong to their owners; Carvly is not affiliated with or endorsed by them. Google Play and the Google Play logo are trademarks of Google LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
       <p class="fine">&copy; 2026 SeekingPi</p>
     </div>
   </footer>
+
+  <script>
+    // On a phone or tablet "Get the app" opens its own store; elsewhere it goes down to both badges.
+    (function () {
+      var ua = navigator.userAgent;
+      // An iPad says it is a Mac, but a Mac has no touch screen.
+      var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var store = apple
+        ? 'https://apps.apple.com/app/id6840788363'
+        : /Android/.test(ua) ? 'https://play.google.com/store/apps/details?id=app.carvly' : null;
+      if (store) document.getElementById('get-the-app').href = store;
+    })();
+  </script>
 </body>
 </html>

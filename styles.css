@@ -190,17 +190,27 @@ a {
   box-shadow: var(--shadow);
 }
 
-.play {
-  display: inline-block;
+/* Each store asks that its badge be no smaller than the other's, so the columns are in the
+   badges' own proportions (2.99:1 and 3.36:1) and the two share one height at every width. */
+.stores {
+  display: grid;
+  grid-template-columns: minmax(0, 2.9916fr) minmax(0, 3.3571fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 368px;
+}
+.store {
+  display: block;
   border-radius: 12px;
   transition: transform 0.15s ease;
 }
-.play:hover {
+.store:hover {
   transform: translateY(-2px);
 }
-.play img {
-  width: 188px;
-  height: 56px;
+.store img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Hero */
@@ -753,12 +763,28 @@ a {
   }
 }
 
+/* Side by side here the badges would fall under the 40px height the App Store asks for. */
+@media (max-width: 359px) {
+  .stores {
+    grid-template-columns: auto;
+    justify-items: start;
+    gap: 10px;
+  }
+  .cta .stores {
+    justify-items: center;
+  }
+  .store img {
+    width: auto;
+    height: 48px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .pill,
-  .play {
+  .store {
     transition: none;
   }
 }
